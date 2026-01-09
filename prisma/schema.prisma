@@ -1,0 +1,126 @@
+// This is your Prisma schema file
+// Learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Enums
+enum UserRole {
+  USER
+  SELLER
+  ADMIN
+  SUPERADMIN
+}
+
+enum TableType {
+  POOL
+  SNOOKER
+  CAROM
+}
+
+enum TableStatus {
+  AVAILABLE
+  OCCUPIED
+  MAINTENANCE
+  RESERVED
+}
+
+enum SessionStatus {
+  ACTIVE
+  CLOSED
+}
+
+// Models
+model UserProfile {
+  id        String    @id @default(uuid())
+  userId    String    @unique // Maps to Supabase auth.users.id
+  email     String    @unique
+  firstName String
+  lastName  String
+  role      UserRole  @default(USER)
+  companyId String?
+  company   Company?  @relation(fields: [companyId], references: [id])
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@index([email])
+  @@index([role])
+  @@index([companyId])
+}
+
+model Company {
+  id           String        @id @default(uuid())
+  name         String
+  address      String
+  phone        String
+  logoUrl      String?
+  userProfiles UserProfile[]
+  tables       Table[]
+  sessions     Session[]
+  products     Product[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  deletedAt    DateTime?
+
+  @@index([name])
+}
+
+model Table {
+  id         String      @id @default(uuid())
+  number     Int
+  name       String
+  type       TableType
+  status     TableStatus @default(AVAILABLE)
+  hourlyRate Decimal     @db.Decimal(10, 2)
+  companyId  String
+  company    Company     @relation(fields: [companyId], references: [id])
+  sessions   Session[]
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  deletedAt  DateTime?
+
+  @@index([companyId])
+  @@index([status])
+}
+
+model Session {
+  id        String        @id @default(uuid())
+  tableId   String
+  table     Table         @relation(fields: [tableId], references: [id])
+  companyId String
+  company   Company       @relation(fields: [companyId], references: [id])
+  startTime DateTime      @default(now())
+  endTime   DateTime?
+  amount    Decimal       @db.Decimal(10, 2)
+  status    SessionStatus @default(ACTIVE)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  deletedAt DateTime?
+
+  @@index([tableId])
+  @@index([companyId])
+  @@index([status])
+  @@index([startTime])
+}
+
+model Product {
+  id          String    @id @default(uuid())
+  name        String
+  description String
+  price       Decimal   @db.Decimal(10, 2)
+  companyId   String
+  company     Company   @relation(fields: [companyId], references: [id])
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+
+  @@index([companyId])
+  @@index([name])
+}

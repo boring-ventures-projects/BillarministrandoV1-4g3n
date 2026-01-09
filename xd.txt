@@ -1,0 +1,17 @@
+# Supabase Project Settings
+NEXT_PUBLIC_SUPABASE_URL=https://acoudlbqtlgeucibhrpy.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFjb3VkbGJxdGxnZXVjaWJocnB5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDU3MjI3MjQsImV4cCI6MjA2MTI5ODcyNH0.DPyFpXsLZOPKFhO2N8bOnIsfAzDdvOueeO32pOs0Y_k
+SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFjb3VkbGJxdGxnZXVjaWJocnB5Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc0NTcyMjcyNCwiZXhwIjoyMDYxMjk4NzI0fQ.6_eSy7cyKWHMEfHU_5__vXolosNxkJYe4TyWx4fpDZI
+
+# Site URL (change this in production)
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+
+# Database URLs
+# Connect to Supabase via connection pooling
+DATABASE_URL=postgresql://postgres:vmjqksyyCMp32F8x@aws-0-us-west-1.pooler.supabase.com:6543/postgres?pgbouncer=true
+
+# Direct connection to the database. Used for migrations
+DIRECT_URL=postgresql://postgres:vmjqksyyCMp32F8x@db.acoudlbqtlgeucibhrpy.supabase.co:5432/postgres
+
+# Storage
+NEXT_PUBLIC_SUPABASE_STORAGE_BUCKET=billar

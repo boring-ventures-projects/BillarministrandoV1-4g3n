@@ -1,0 +1,16 @@
+# USER TYPES
+
+- SUPERADMIN
+  - Access all companies
+  - Create/Edit/Delete companies
+  - Manage users globally
+- ADMIN
+  - Manage their own company's dashboard
+  - Add/edit sellers and users
+  - View finances, tables, sessions
+- SELLER
+  - Start/stop pool sessions
+  - Sell products (POS)
+  - Manage simple transactions
+- USER
+  - Basic limited access (reservation/guest features)

@@ -1,0 +1,135 @@
+# APPLICATION TABS (EXTENDED, DETAILED VERSION)
+
+- Dashboard (/dashboard)
+  - Purpose: Quick overview of business performance
+  - Subsections:
+    - KPIs (Revenue today, Active sessions, Tables available)
+    - Revenue Trends (charts: daily, weekly, monthly)
+    - Latest Activities (recent sessions/orders created)
+    - Quick Shortcuts (new session, new order)
+  - Actions:
+    - View performance
+    - Navigate quickly to key actions
+  - Accessible: USER, SELLER, ADMIN, SUPERADMIN
+
+- Tables (/tables)
+  - Purpose: Manage billiard tables in real-time
+  - Subsections:
+    - Table Grid (visual status of all tables)
+    - Active Sessions (ongoing games per table)
+    - Maintenance Tracker (mark tables for maintenance)
+  - Actions:
+    - Start Session
+    - Stop Session
+    - Assign Maintenance Status
+    - View Table Usage Analytics
+  - Accessible: SELLER, ADMIN, SUPERADMIN
+
+- POS (Point of Sale) (/pos)
+  - Purpose: Sell products/services during sessions
+  - Subsections:
+    - Product Catalog (organized by categories)
+    - Cart (current order items)
+    - Payment Processing (Cash, Card, others)
+  - Actions:
+    - Add Products to Cart
+    - Remove Products
+    - Process Payment
+    - Print or Email Receipt
+  - Accessible: SELLER, ADMIN, SUPERADMIN
+
+- Reservations (/reservations)
+  - Purpose: Manage customer table bookings
+  - Subsections:
+    - Calendar View (daily, weekly bookings)
+    - Reservation List (upcoming and past bookings)
+  - Actions:
+    - Create Reservation
+    - Edit/Cancel Reservation
+    - Assign Table to Reservation
+  - Accessible: ADMIN, SUPERADMIN
+
+- Inventory (/inventory)
+  - Purpose: Manage stock of products sold at POS
+  - Subsections:
+    - Product List (stock levels, price management)
+    - Low Stock Alerts
+    - Add New Products
+  - Actions:
+    - Create Product
+    - Edit Product
+    - Delete Product
+    - Track Stock Usage
+  - Accessible: ADMIN, SUPERADMIN
+
+- Finances (/finances)
+  - Purpose: Track revenue and expenses
+  - Subsections:
+    - Revenue Reports (filter by date ranges)
+    - Expense Tracking (manual entry of costs)
+    - Financial Projections (future earnings based on trends)
+  - Actions:
+    - View Financial Summaries
+    - Download Reports (CSV, PDF)
+    - Record Expenses
+  - Accessible: ADMIN, SUPERADMIN
+
+- Maintenance (/maintenance)
+  - Purpose: Track table and equipment maintenance
+  - Subsections:
+    - Maintenance List (tables currently under maintenance)
+    - Schedule Maintenance (future repairs)
+    - Service History (past repairs logs)
+  - Actions:
+    - Log New Maintenance
+    - Mark as Completed
+    - Edit Maintenance Entries
+  - Accessible: ADMIN, SUPERADMIN
+
+- Activity (/activity)
+  - Purpose: Audit user actions across the system
+  - Subsections:
+    - Action Feed (filter by users, actions, dates)
+    - Search and Export Activities
+  - Actions:
+    - View Action Logs
+    - Filter Activities
+    - Export Activity Reports
+  - Accessible: ADMIN, SUPERADMIN
+
+- Settings (/settings)
+  - Purpose: Manage personal profile and preferences
+  - Subsections:
+    - User Profile (name, email, password change)
+    - Notifications (email, app alerts preferences)
+    - Appearance Settings (dark mode, layout preferences)
+  - Actions:
+    - Update Profile Information
+    - Change Password
+    - Adjust Notification Preferences
+  - Accessible: USER, SELLER, ADMIN, SUPERADMIN
+
+- Admin (/admin)
+  - Purpose: Manage users within a company
+  - Subsections:
+    - Users List (all users belonging to the company)
+    - Role Management (assign ADMIN, SELLER, USER roles)
+    - User Activation/Deactivation
+  - Actions:
+    - Invite New User
+    - Change User Role
+    - Disable/Enable User Account
+  - Accessible: ADMIN, SUPERADMIN
+
+- Companies (/companies)
+  - Purpose: Manage companies (SuperAdmin level)
+  - Subsections:
+    - Company List (all registered companies)
+    - Create New Company
+    - Global Performance Comparison (cross-company stats)
+    - Template Management (predefined settings templates)
+  - Actions:
+    - Create New Company
+    - Edit/Delete Companies
+    - Manage Global Settings Templates
+  - Accessible: SUPERADMIN Only

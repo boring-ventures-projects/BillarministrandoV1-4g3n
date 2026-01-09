@@ -1,0 +1,44 @@
+# PROJECT STRUCTURE (folder & file organization)
+
+billiards-management/
+├── .env.local            # Environment variables
+├── package.json          # Dependencies
+├── prisma/
+│   ├── schema.prisma     # Database schema
+│   └── migrations/       # Prisma migrations
+├── public/               # Public assets (images, icons)
+├── src/
+│   ├── app/
+│   │   ├── (auth)/        # Sign-in, Sign-up pages
+│   │   ├── (dashboard)/   # Dashboard pages by role
+│   │   ├── api/           # API endpoints (RESTful handlers)
+│   │   ├── layout.tsx     # Root Layout (navbar, providers)
+│   │   └── page.tsx       # Landing Page
+│   ├── components/
+│   │   ├── landing/       # Landing page components
+│   │   ├── auth/          # Authentication components
+│   │   ├── dashboard/     # Dashboard UI components
+│   │   ├── tables/        # Pool table components
+│   │   ├── pos/           # POS System components
+│   │   └── ui/            # shadcn/ui elements
+│   ├── context/
+│   │   ├── auth-context.tsx
+│   │   ├── company-context.tsx
+│   │   ├── theme-context.tsx
+│   ├── hooks/
+│   │   ├── useAuth.ts
+│   │   └── useCompany.ts
+│   ├── lib/
+│   │   ├── supabase/      # Supabase client helpers
+│   │   └── utils/         # General utility functions
+│   ├── middleware.ts     # Authentication Middleware
+│   ├── providers/
+│   │   ├── auth-provider.tsx
+│   │   ├── theme-provider.tsx
+│   └── types/
+│       ├── user.ts
+│       ├── company.ts
+│       └── table.ts
+├── tailwind.config.ts    # TailwindCSS configuration
+├── next.config.js        # Next.js configuration
+└── README.md             # Project documentation

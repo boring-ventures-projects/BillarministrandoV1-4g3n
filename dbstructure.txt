@@ -1,0 +1,97 @@
+# DATABASE STRUCTURE (Prisma models)
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  profile   Profile?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Profile {
+  id         String    @id @default(uuid())
+  userId     String    @unique
+  firstName  String
+  lastName   String
+  role       UserRole  @default(USER)
+  companyId  String?
+  company    Company?  @relation(fields: [companyId], references: [id])
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+}
+
+enum UserRole {
+  USER
+  SELLER
+  ADMIN
+  SUPERADMIN
+}
+
+model Company {
+  id        String   @id @default(uuid())
+  name      String
+  address   String
+  phone     String
+  logoUrl   String?
+  tables    Table[]
+  sessions  Session[]
+  products  Product[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Table {
+  id          String   @id @default(uuid())
+  number      Int
+  name        String
+  type        TableType
+  status      TableStatus @default(AVAILABLE)
+  hourlyRate  Decimal @db.Decimal(10,2)
+  companyId   String
+  company     Company @relation(fields: [companyId], references: [id])
+  sessions    Session[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+enum TableType {
+  POOL
+  SNOOKER
+  CAROM
+}
+
+enum TableStatus {
+  AVAILABLE
+  OCCUPIED
+  MAINTENANCE
+  RESERVED
+}
+
+model Session {
+  id         String   @id @default(uuid())
+  tableId    String
+  companyId  String
+  startTime  DateTime @default(now())
+  endTime    DateTime?
+  amount     Decimal @db.Decimal(10,2)
+  status     SessionStatus @default(ACTIVE)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+enum SessionStatus {
+  ACTIVE
+  CLOSED
+}
+
+model Product {
+  id         String   @id @default(uuid())
+  name       String
+  description String
+  price      Decimal @db.Decimal(10,2)
+  companyId  String
+  company    Company @relation(fields: [companyId], references: [id])
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}

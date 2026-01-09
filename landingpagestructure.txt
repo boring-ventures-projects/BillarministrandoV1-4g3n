@@ -1,0 +1,18 @@
+# LANDING PAGE STRUCTURE (public view)
+
+- Hero Section
+  - Catchy headline
+  - Call-to-action button
+- Features Section
+  - Explain major benefits
+  - "Manage your Billiard business easily"
+- How It Works Section
+  - Step-by-step onboarding guide
+- Pricing Section
+  - Subscription pricing (if SaaS) or Contact form
+- Testimonials Section
+  - Customer stories
+- CTA Final Banner
+  - "Start managing your pool hall today!"
+- Footer
+  - Contact info, Terms, Privacy links
